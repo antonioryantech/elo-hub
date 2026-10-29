@@ -1,0 +1,6 @@
+{
+  "name": "Entre Linhas — Rede de Escuta & Acolhimento",
+  "description": "Serious game web educacional sobre escuta ativa, acolhimento sem julgamento e encaminhamento seguro contra a violência doméstica e assédio no campus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

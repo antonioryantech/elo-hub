@@ -1,0 +1,6 @@
+{
+  "summary":  "Auditoria completa de resquícios de desenvolvimento/prototipagem e plano detalhado de limpeza e transição para Produto Final de produção do ELO — Hub de Proteção. Inclui inventário classificado em 3 categorias com níveis de confiança, separação estrita de itens incertos para deliberação do usuário, proposta de arquitetura de pastas limpa, ordem de execução sequencial e plano rigoroso de validação sem nenhuma regressão de comportamento.",
+  "updatedAt":  "2026-10-29T17:39:47.837025316Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

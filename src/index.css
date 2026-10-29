@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #111827;
+    color: #F9FAFB;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Microanimações de progresso e gamificação interativa */
+@keyframes indicatorEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-indicator-enter {
+  animation: indicatorEnter 200ms ease-out forwards;
+}
+
+@keyframes starEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-star-enter {
+  animation: starEnter 180ms ease-out backwards;
+}
+
+@keyframes badgeEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-badge-enter {
+  animation: badgeEnter 200ms ease-out forwards;
+}
+
+/* Circunferência e ondas concêntricas de pulso gamificadas ao redor do nó ativo */
+@keyframes nodePulseWave1 {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes nodePulseWave2 {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+@keyframes nodeAuraPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 2px var(--node-aura-color, rgba(88, 204, 2, 0.8)), 0 0 12px 2px var(--node-aura-glow, rgba(88, 204, 2, 0.4));
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 3px var(--node-aura-color, rgba(88, 204, 2, 1)), 0 0 18px 4px var(--node-aura-glow, rgba(88, 204, 2, 0.55));
+    opacity: 1;
+  }
+}
+
+.animate-node-aura {
+  animation: nodeAuraPulse 2.2s ease-in-out infinite;
+}
+
+.animate-pulse-wave-1 {
+  animation: nodePulseWave1 2.2s cubic-bezier(0, 0, 0.2, 1) infinite backwards;
+}
+
+.animate-pulse-wave-2 {
+  animation: nodePulseWave2 2.2s cubic-bezier(0, 0, 0.2, 1) infinite 0.7s backwards;
+}
+
+/* Flutuação contínua e suave para o balão 'Começar' / 'Melhorar' */
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float-bob {
+  animation: floatBob 2s ease-in-out infinite;
+}
+
+/* Pulso tátil e luminoso para botões de ação 'Começar' e telas de conclusão */
+@keyframes btnPulseGlow {
+  0%, 100% {
+    box-shadow: 0 4px 0 var(--btn-shadow), 0 0 0 0 var(--btn-glow-color, rgba(88, 204, 2, 0.35));
+  }
+  50% {
+    box-shadow: 0 4px 0 var(--btn-shadow), 0 0 18px 4px var(--btn-glow-color, rgba(88, 204, 2, 0.45));
+  }
+}
+
+.animate-btn-pulse {
+  animation: btnPulseGlow 2.2s ease-in-out infinite;
+}
+
+/* Animações de entrada composíveis para transições suaves de telas e cards */
+@keyframes enterAnim {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0) scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.animate-in {
+  animation: enterAnim var(--tw-duration, 200ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fade-in {
+  --tw-enter-opacity: 0;
+}
+
+.fade-in-0 {
+  --tw-enter-opacity: 0;
+}
+
+.fade-in-50 {
+  --tw-enter-opacity: 0.5;
+}
+
+.zoom-in-75 {
+  --tw-enter-scale: 0.75;
+}
+
+.zoom-in-95 {
+  --tw-enter-scale: 0.95;
+}
+
+.slide-in-from-bottom {
+  --tw-enter-translate-y: 16px;
+}
+
+.slide-in-from-top-1 {
+  --tw-enter-translate-y: -4px;
+}
+
+.duration-150 {
+  --tw-duration: 150ms;
+}
+
+.duration-200 {
+  --tw-duration: 200ms;
+}
+
+.duration-300 {
+  --tw-duration: 300ms;
+}
+
+/* Animações elegantes de celebração nas telas de conclusão dos jogos */
+@keyframes celebrationBadgePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) translateY(16px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-celebration-badge {
+  animation: celebrationBadgePop 650ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes celebrationStarPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-15deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.22) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-celebration-star {
+  animation: celebrationStarPop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes celebrationGlowPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.08);
+  }
+}
+
+.animate-celebration-glow {
+  animation: celebrationGlowPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+.animate-sparkle-twinkle {
+  animation: sparkleTwinkle 1.8s ease-in-out infinite;
+}
+
+/* Animações instigantes para o botão de ação do Guia de Bolso */
+@keyframes buttonShimmerSweep {
+  0% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  24%, 100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.animate-btn-shimmer {
+  animation: buttonShimmerSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes downloadBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  38% {
+    transform: translateY(2.5px);
+  }
+  58% {
+    transform: translateY(-0.5px);
+  }
+}
+
+.animate-download-bounce {
+  animation: downloadBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes buttonAuraPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.015);
+  }
+}
+
+.animate-button-aura {
+  animation: buttonAuraPulse 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .animate-indicator-enter,
+  .animate-star-enter,
+  .animate-badge-enter,
+  .animate-node-aura,
+  .animate-pulse-wave-1,
+  .animate-pulse-wave-2,
+  .animate-float-bob,
+  .animate-btn-pulse,
+  .animate-celebration-badge,
+  .animate-celebration-star,
+  .animate-celebration-glow,
+  .animate-sparkle-twinkle,
+  .animate-btn-shimmer,
+  .animate-download-bounce,
+  .animate-button-aura {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+
