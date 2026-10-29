@@ -4,6 +4,7 @@ import { ScreenState } from '../../App';
 import { THEME } from '../../theme/tokens';
 import { HubProgressState } from '../../types/progress';
 import { EloLogo } from '../ui/EloLogo';
+import { PWAInstallButton } from '../ui/PWAInstallButton';
 
 export interface SidebarNavProps {
   currentScreen: ScreenState;
@@ -131,6 +132,11 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
             );
           })}
         </nav>
+      </div>
+
+      {/* Ação de instalação PWA para acesso offline */}
+      <div className="pt-3 border-t border-[#1F2937]/80">
+        <PWAInstallButton variant="full" />
       </div>
     </aside>
   );

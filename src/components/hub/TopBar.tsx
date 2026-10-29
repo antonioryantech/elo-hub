@@ -3,6 +3,7 @@ import { ArrowLeft, Award } from 'lucide-react';
 import { StarCounter } from '../ui/StarCounter';
 import { RULES } from '../../config/rules';
 import { EloLogo } from '../ui/EloLogo';
+import { PWAInstallButton } from '../ui/PWAInstallButton';
 import { ScreenState } from '../../App';
 
 export interface TopBarProps {
@@ -55,8 +56,10 @@ export const TopBar: React.FC<TopBarProps> = ({
           )}
         </div>
 
-        {/* Direita: Contador de Estrelas + Botão de Selos */}
+        {/* Direita: Botão de instalação + Contador de Estrelas + Botão de Selos */}
         <div id="tour-target-stars-badges" className="flex items-center gap-2.5 shrink-0">
+          <PWAInstallButton variant="compact" className="hidden sm:flex" />
+
           {/* Contador de estrelas com animação tátil */}
           <StarCounter
             stars={totalStars}
