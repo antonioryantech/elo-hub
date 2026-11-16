@@ -16,7 +16,6 @@ import { EntreLinhasScreen } from './components/games/entre-linhas/EntreLinhasSc
 import { TriagemScreen } from './components/games/triagem/TriagemScreen';
 import { GuideScreen } from './components/guide/GuideScreen';
 import { Button3D } from './components/ui/Button3D';
-import { OfflineIndicator } from './components/ui/OfflineIndicator';
 import { GameId } from './types/progress';
 
 export type ScreenState = 'hub' | 'badges' | 'quiz' | 'entre-linhas' | 'triagem' | 'guide';
@@ -355,8 +354,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Indicador de conectividade e funcionamento offline */}
-      <OfflineIndicator />
     </div>
   );
 }
